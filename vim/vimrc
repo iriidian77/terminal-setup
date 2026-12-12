@@ -1,0 +1,120 @@
+" vimrc de iriidian77: Vim con aspecto y funciones de IDE.
+" Va en ~/.vimrc. Cómo instalarlo y usarlo: 04-vim.md.
+
+" --- plugins ---
+call plug#begin()
+Plug 'preservim/nerdtree'                  " árbol de archivos
+Plug 'prabirshrestha/vim-lsp'              " habla con los servidores de lenguaje
+Plug 'mattn/vim-lsp-settings'              " los instala con :LspInstallServer
+Plug 'prabirshrestha/asyncomplete.vim'     " menú de autocompletado
+Plug 'prabirshrestha/asyncomplete-lsp.vim' " conecta el menú con el servidor
+call plug#end()                            " también activa syntax y filetype
+
+" --- apariencia ---
+set termguicolors               " color de 24 bits
+colorscheme iriidian
+set number                      " números de línea
+set cursorline                  " resalta la línea actual
+set signcolumn=yes              " columna fija para las marcas de error
+set laststatus=2                " barra de estado siempre visible
+set noshowmode                  " el modo ya sale en la barra
+set scrolloff=8                 " deja 8 líneas a la vista arriba y abajo del cursor
+set showmatch                   " al cerrar un paréntesis, señala el que lo abre
+set list listchars=tab:│\ ,leadmultispace:│\ \ \ ,trail:·   " guías de sangría
+let &t_SI = "\e[6 q"            " cursor de barra al insertar
+let &t_EI = "\e[2 q"            " cursor de bloque en los demás modos
+
+" --- sangría ---
+set expandtab                   " Tab escribe espacios
+set tabstop=4 softtabstop=4 shiftwidth=4
+set autoindent                  " la línea nueva hereda la sangría
+
+" --- búsqueda ---
+set incsearch hlsearch          " busca mientras escribes y resalta todo
+set ignorecase smartcase        " ignora mayúsculas, salvo que escribas una
+
+" --- comodidad ---
+set encoding=utf-8
+set mouse=a                     " clic, scroll y arrastrar bordes
+set hidden                      " cambiar de archivo sin guardar el anterior
+set splitright splitbelow       " las ventanas nuevas salen a la derecha y abajo
+set wildmenu wildoptions=pum    " menú al completar comandos con Tab
+set backspace=indent,eol,start
+set ttimeoutlen=50              " Esc responde al instante
+set updatetime=300
+
+" --- barra de estado ---
+let s:modos = {
+      \ 'n': ['NORMAL', 'ModoNormal'],     'i': ['INSERTAR', 'ModoInsertar'],
+      \ 'v': ['VISUAL', 'ModoVisual'],     'V': ['VISUAL LÍNEA', 'ModoVisual'],
+      \ "\<C-v>": ['VISUAL BLOQUE', 'ModoVisual'], 'R': ['REEMPLAZAR', 'ModoVisual'],
+      \ 'c': ['COMANDO', 'ModoComando'],   't': ['TERMINAL', 'ModoInsertar']}
+
+function! BarraModo() abort
+  if win_getid() != g:actual_curwin
+    return ''
+  endif
+  let l:modo = get(s:modos, mode(), ['NORMAL', 'ModoNormal'])
+  return '%#' . l:modo[1] . '# ' . l:modo[0] . ' %*'
+endfunction
+
+function! BarraErrores() abort
+  if !exists('*lsp#get_buffer_diagnostics_counts')
+    return ''
+  endif
+  let l:n = lsp#get_buffer_diagnostics_counts()
+  return (l:n.error ? ' ✗ ' . l:n.error : '') . (l:n.warning ? ' ! ' . l:n.warning : '')
+endfunction
+
+set statusline=%{%BarraModo()%}                 " modo, con color
+set statusline+=\ %f\ %m%r                      " archivo, [+] sin guardar, [RO] solo lectura
+set statusline+=%#BarraError#%{BarraErrores()}%*
+set statusline+=%=                              " lo que sigue va a la derecha
+set statusline+=%{&filetype}\ \ %{&fileencoding}\ \ %l:%c\ \ %p%%\  " lenguaje y posición
+
+" --- atajos (la tecla líder es la barra espaciadora) ---
+let mapleader = ' '
+nnoremap <leader>w :write<CR>
+nnoremap <leader>e :NERDTreeToggle<CR>
+nnoremap <leader>t :botright terminal ++rows=12<CR>
+nnoremap <leader>h :nohlsearch<CR>
+" Selección en bloque: WezTerm o Windows Terminal pueden usar Ctrl+V para pegar.
+nnoremap <leader>v <C-v>
+" Copia la selección al portapapeles del sistema (la terminal debe aceptar OSC 52).
+xnoremap <silent> <leader>y y:call <SID>copiar(@")<CR>
+
+function! s:copiar(texto) abort
+  call echoraw("\e]52;c;" . system('base64 -w0', a:texto) . "\x07")
+endfunction
+
+" --- autocompletado ---
+inoremap <expr> <Tab>   pumvisible() ? "\<C-n>" : "\<Tab>"
+inoremap <expr> <S-Tab> pumvisible() ? "\<C-p>" : "\<S-Tab>"
+inoremap <expr> <CR>    pumvisible() ? asyncomplete#close_popup() : "\<CR>"
+
+" --- servidores de lenguaje ---
+let g:lsp_settings_filetype_python = 'pyright-langserver'
+let g:lsp_diagnostics_virtual_text_align = 'after'   " el error, al final de su línea
+let g:lsp_document_code_action_signs_enabled = 0
+
+function! s:al_conectar() abort
+  setlocal omnifunc=lsp#complete
+  nmap <buffer> gd         <plug>(lsp-definition)
+  nmap <buffer> gr         <plug>(lsp-references)
+  nmap <buffer> K          <plug>(lsp-hover)
+  nmap <buffer> ]g         <plug>(lsp-next-diagnostic)
+  nmap <buffer> [g         <plug>(lsp-previous-diagnostic)
+  nmap <buffer> <leader>rn <plug>(lsp-rename)
+  nmap <buffer> <leader>f  <plug>(lsp-document-format)
+endfunction
+
+augroup iriidian
+  autocmd!
+  autocmd User lsp_buffer_enabled call s:al_conectar()
+  " Cierra Vim si solo queda el árbol de archivos.
+  autocmd BufEnter * if tabpagenr('$') == 1 && winnr('$') == 1
+        \ && exists('b:NERDTree') && b:NERDTree.isTabTree() | quit | endif
+augroup END
+
+let NERDTreeMinimalUI = 1
+let NERDTreeShowHidden = 1

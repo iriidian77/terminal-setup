@@ -1,0 +1,129 @@
+// Tema iriidian para Zellij. Va en ~/.config/zellij/themes/. Cómo activarlo: 03-zellij.md.
+themes {
+    iriidian {
+        text_unselected {
+            base 232 230 223
+            background 10 12 12
+            emphasis_0 240 171 252
+            emphasis_1 94 234 212
+            emphasis_2 53 240 161
+            emphasis_3 129 140 248
+        }
+        text_selected {
+            base 232 230 223
+            background 43 59 57
+            emphasis_0 240 171 252
+            emphasis_1 94 234 212
+            emphasis_2 53 240 161
+            emphasis_3 129 140 248
+        }
+        ribbon_selected {
+            base 10 12 12
+            background 94 234 212
+            emphasis_0 255 92 87
+            emphasis_1 10 12 12
+            emphasis_2 129 140 248
+            emphasis_3 10 12 12
+        }
+        ribbon_unselected {
+            base 232 230 223
+            background 29 38 37
+            emphasis_0 240 171 252
+            emphasis_1 94 234 212
+            emphasis_2 53 240 161
+            emphasis_3 129 140 248
+        }
+        table_title {
+            base 94 234 212
+            background 10 12 12
+            emphasis_0 240 171 252
+            emphasis_1 94 234 212
+            emphasis_2 53 240 161
+            emphasis_3 129 140 248
+        }
+        table_cell_selected {
+            base 232 230 223
+            background 43 59 57
+            emphasis_0 240 171 252
+            emphasis_1 94 234 212
+            emphasis_2 53 240 161
+            emphasis_3 129 140 248
+        }
+        table_cell_unselected {
+            base 232 230 223
+            background 10 12 12
+            emphasis_0 240 171 252
+            emphasis_1 94 234 212
+            emphasis_2 53 240 161
+            emphasis_3 129 140 248
+        }
+        list_selected {
+            base 232 230 223
+            background 43 59 57
+            emphasis_0 240 171 252
+            emphasis_1 94 234 212
+            emphasis_2 53 240 161
+            emphasis_3 129 140 248
+        }
+        list_unselected {
+            base 232 230 223
+            background 10 12 12
+            emphasis_0 240 171 252
+            emphasis_1 94 234 212
+            emphasis_2 53 240 161
+            emphasis_3 129 140 248
+        }
+        frame_unselected {
+            base 126 135 131
+            background 10 12 12
+            emphasis_0 126 135 131
+            emphasis_1 126 135 131
+            emphasis_2 126 135 131
+            emphasis_3 126 135 131
+        }
+        frame_selected {
+            base 94 234 212
+            background 10 12 12
+            emphasis_0 240 171 252
+            emphasis_1 94 234 212
+            emphasis_2 53 240 161
+            emphasis_3 129 140 248
+        }
+        frame_highlight {
+            base 240 171 252
+            background 10 12 12
+            emphasis_0 240 171 252
+            emphasis_1 240 171 252
+            emphasis_2 240 171 252
+            emphasis_3 240 171 252
+        }
+        exit_code_success {
+            base 53 240 161
+            background 10 12 12
+            emphasis_0 94 234 212
+            emphasis_1 10 12 12
+            emphasis_2 240 171 252
+            emphasis_3 129 140 248
+        }
+        exit_code_error {
+            base 255 92 87
+            background 10 12 12
+            emphasis_0 240 171 252
+            emphasis_1 240 171 252
+            emphasis_2 240 171 252
+            emphasis_3 240 171 252
+        }
+        multiplayer_user_colors {
+            player_1 94 234 212
+            player_2 240 171 252
+            player_3 53 240 161
+            player_4 129 140 248
+            player_5 255 92 87
+            player_6 232 230 223
+            player_7 126 135 131
+            player_8 94 234 212
+            player_9 240 171 252
+            player_10 53 240 161
+        }
+    }
+}

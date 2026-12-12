@@ -1,0 +1,5 @@
+// Configuración de Zellij de iriidian77. Va en ~/.config/zellij/config.kdl.
+// Solo lo que cambia respecto a lo que trae de fábrica. Explicación: 03-zellij.md.
+
+theme "iriidian"
+show_startup_tips false
