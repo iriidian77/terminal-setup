@@ -130,7 +130,7 @@ mkdir -p ~/.config/zellij/layouts
 vim ~/.config/zellij/layouts/codigo.kdl
 ```
 
-```kdl
+```text
 layout {
     pane size=1 borderless=true {
         plugin location="tab-bar"
